@@ -32,11 +32,11 @@ st.textContent =
   '#bp .bp-fig .symrow{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;width:100%}' +
   '#bp .bp-fig .symrow .cell{text-align:center;min-width:96px}' +
   '#bp .bp-fig .symrow svg{width:52px;height:52px;display:block;margin:0 auto}' +
-  '#bp .bp-fig .symrow .nm{font-size:clamp(11px,1.05vw,17px);font-weight:700;color:#e8ecf3;margin-top:2px}' +
-  '#bp .bp-fig .symrow .dt{font-size:clamp(10px,.9vw,14px);color:#8a94a6}';
+  '#bp .bp-fig .symrow .nm{font-size:clamp(11px,1.05vw,17px);font-weight:700;color:#1c2430;margin-top:2px}' +
+  '#bp .bp-fig .symrow .dt{font-size:clamp(10px,.9vw,14px);color:#5f667a}';
 document.head.appendChild(st);
 
-var INK = '#e8ecf3', DIM = '#8a94a6', HOT = '#f59e0b', BLUE = '#38bdf8', GRN = '#4ade80';
+var INK = '#1c2430', DIM = '#5f667a', HOT = '#c26a00', BLUE = '#1d6fd6', GRN = '#1e9e6f';
 
 function S(w, h, b) {
   return '<div class="fig"><svg viewBox="0 0 ' + w + ' ' + h + '" ' +
@@ -60,20 +60,20 @@ function pth(d, o) {
 function box(x, y, w, h, o) {
   o = o || {};
   return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.r || 5) +
-         '" fill="' + (o.f || 'none') + '" stroke="' + (o.c || '#3b4a60') + '" stroke-width="' + (o.w || 1.4) + '"/>';
+         '" fill="' + (o.f || 'none') + '" stroke="' + (o.c || '#94a3b8') + '" stroke-width="' + (o.w || 1.4) + '"/>';
 }
 function table(w, cols, rows, o) {
   o = o || {};
   var y0 = o.y0 || 22, rh = o.rh || 26, b = '';
   cols.forEach(function (c) { b += tx(c.x, y0, c.label, { s: o.hs || 13, w: 700, a: c.a || 'middle', c: HOT }); });
-  b += ln(8, y0 + 8, w - 8, y0 + 8, { w: 1.6, c: '#3b4a60' });
+  b += ln(8, y0 + 8, w - 8, y0 + 8, { w: 1.6, c: '#94a3b8' });
   rows.forEach(function (r, i) {
     var y = y0 + 20 + i * rh + 6;
     cols.forEach(function (c, k) {
       b += tx(c.x, y, r[k], { s: o.fs || 12.5, a: c.a || 'middle',
                               c: (k === 0 && o.k) ? BLUE : INK, w: (k === 0 && o.k) ? 700 : 400 });
     });
-    b += ln(8, y + 8, w - 8, y + 8, { c: '#2a3646', w: 1 });
+    b += ln(8, y + 8, w - 8, y + 8, { c: '#e2e8f0', w: 1 });
   });
   return S(w, y0 + 20 + rows.length * rh + 12, b);
 }
@@ -163,7 +163,7 @@ FIG.stripes = function () {
       '<svg viewBox="0 0 60 44" style="width:64px;height:46px">' + draw + '</svg>' +
       '<div class="nm">' + sym + '</div><div class="dt">' + mean + '</div></div>';
   }
-  var g = function (d) { return '<g stroke="#e8ecf3" stroke-width="1.6" fill="none">' + d + '</g>'; };
+  var g = function (d) { return '<g stroke="#1c2430" stroke-width="1.6" fill="none">' + d + '</g>'; };
   var par = '', per = '', cro = '', mul = '', con = '', rad = '';
   for (var i = 0; i < 5; i++) {
     par += '<line x1="8" y1="' + (10 + i * 6) + '" x2="52" y2="' + (10 + i * 6) + '"/>';
@@ -233,7 +233,7 @@ function fitPic(kind) {
   var hw = 300, sw = { clear: 250, tight: 330, mid: 300 }[kind];
   var b = '<rect x="' + (310 - hw / 2) + '" y="40" width="' + hw + '" height="46" fill="none" stroke="' +
           BLUE + '" stroke-width="2.4" rx="3"/>';
-  b += '<rect x="' + (310 - sw / 2) + '" y="52" width="' + sw + '" height="22" fill="#3a2a10" stroke="' +
+  b += '<rect x="' + (310 - sw / 2) + '" y="52" width="' + sw + '" height="22" fill="#fff3d6" stroke="' +
        HOT + '" stroke-width="2.4" rx="3"/>';
   b += tx(310 - hw / 2 - 12, 68, '구멍', { s: 12, a: 'end', c: BLUE }) +
        tx(310 + hw / 2 + 12, 100, '축', { s: 12, a: 'start', c: HOT });
