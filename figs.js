@@ -113,17 +113,18 @@ var FIGS = (function () {
     } },
 
   ra: { cards: ['거칠기를 나타내는 3가지 값 (KS B ISO 4287)'],
-    cap: 'Ra(산술 평균 거칠기) — 평균 선 윗부분의 넓이(색칠)를 기준 길이로 나눈 값. 도면의 기본값',
+    cap: 'Ra(산술 평균 거칠기) — 평균 선 아래 골을 위로 접어 올려, 중심선 윗부분 넓이(색칠)를 기준 길이로 나눈 값. 도면의 기본값',
     draw: function () {
       var M = 124, p = roughPts(M), e = extrema(p);
       var pk = e.hi.slice().sort(function (a, b) { return a[1] - b[1]; })[0];
-      var fill = p.map(function (q) { return [q[0], Math.min(q[1], M)]; });
+      /* 위·아래 모두 — Ra 는 평균 선에서 벗어난 높이의 절댓값 평균(KS B ISO 4287) */
+      var fill = p.slice();
       fill.push([RX1, M], [RX0, M]);
       var s = t(24, 30, 'Ra = 색칠한 넓이 ÷ 기준 길이', { b: 1, size: 17, c: C.blue });
       s += F.poly(fill, { close: 1, fill: C.blueL, c: 'none', w: 0 });
       s += line(RX0 - 6, M, RX1 + 6, M, { c: C.sub, w: 1.4 }) + t(RX1 + 12, M, '평균 선', { size: 14, c: C.sub });
       s += F.poly(p, { w: 2 });
-      s += callout(pk[0], (pk[1] + M) / 2 + 4, pk[0] + 40, 58, '평균 선 윗부분', { c: C.blue, size: 14 });
+      s += callout(pk[0], (pk[1] + M) / 2 + 4, pk[0] + 40, 58, '골도 접어 올려 더함', { c: C.blue, size: 14 });
       s += refLen(196);
       return F.svg(480, 214, s);
     } },
