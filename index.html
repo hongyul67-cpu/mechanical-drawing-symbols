@@ -8,9 +8,9 @@
 <title>기계제도 기호 마스터</title>
 <style>
   :root{
-    --bg:#0f1319; --panel:#171c25; --panel2:#1f2531; --line:#2c3442;
-    --text:#e8ecf3; --sub:#8a94a6; --accent:#f59e0b; --accent2:#38bdf8;
-    --good:#34d399; --bad:#f87171; --warn:#fbbf24;
+    --bg:#f6f7fb; --panel:#ffffff; --panel2:#f3f5fa; --line:#e8ebf2;
+    --text:#2b2f3a; --sub:#5f667a; --accent:#c57f08; --accent2:#0897d7;
+    --good:#229d70; --bad:#f75454; --warn:#b68403;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
@@ -38,18 +38,18 @@
   .card .ico{font-size:30px;}
   .card h3{margin:8px 0 4px;font-size:16px;}
   .card p{margin:0;color:var(--sub);font-size:12.5px;}
-  .bar{height:6px;background:#0c0f14;border-radius:99px;margin-top:12px;overflow:hidden;}
+  .bar{height:6px;background:#f5f7f9;border-radius:99px;margin-top:12px;overflow:hidden;}
   .bar i{display:block;height:100%;background:var(--good);width:0;transition:width .4s;}
   .bar-t{font-size:11px;color:var(--sub);margin-top:5px;}
 
   /* ---- 공통 UI ---- */
   .topnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px;}
   .btn{border:none;padding:9px 15px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s;}
-  .btn-p{background:var(--accent);color:#231604;}
+  .btn-p{background:var(--accent);color:#faf7f2;}
   .btn-p:hover{filter:brightness(1.1);}
   .btn-g{background:var(--panel2);color:var(--text);border:1px solid var(--line);}
   .btn-g:hover{border-color:var(--sub);}
-  .btn-s{background:var(--accent2);color:#04222e;}
+  .btn-s{background:var(--accent2);color:#f0f7f9;}
   .btn:disabled{opacity:.45;cursor:default;}
   .spacer{flex:1;}
   .tag{font-size:11.5px;color:var(--sub);background:var(--panel2);border:1px solid var(--line);
@@ -58,7 +58,7 @@
   .seg{display:flex;gap:4px;background:var(--panel2);padding:4px;border-radius:10px;flex-wrap:wrap;}
   .seg button{border:none;background:transparent;color:var(--sub);padding:7px 13px;border-radius:7px;
     font-size:12.5px;cursor:pointer;font-weight:700;font-family:inherit;}
-  .seg button.on{background:var(--accent);color:#231604;}
+  .seg button.on{background:var(--accent);color:#faf7f2;}
 
   /* ---- 배우기 카드 ---- */
   .learn{display:grid;gap:12px;}
@@ -71,8 +71,8 @@
   .lcard li{margin-bottom:4px;}
   .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px;margin-top:8px;}
   .kv b{color:var(--accent2);white-space:nowrap;}
-  .formula{background:#0c0f14;border:1px solid var(--line);border-radius:8px;padding:10px 12px;
-    font-family:"Consolas",monospace;font-size:13px;margin:8px 0;color:#cfe3ff;overflow-x:auto;}
+  .formula{background:#f5f7f9;border:1px solid var(--line);border-radius:8px;padding:10px 12px;
+    font-family:"Consolas",monospace;font-size:13px;margin:8px 0;color:#1f3452;overflow-x:auto;}
   .note{font-size:12px;color:var(--sub);border-left:3px solid var(--accent);padding-left:10px;margin-top:8px;}
 
   table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;}
@@ -102,15 +102,15 @@
   .opt:hover:not(:disabled){border-color:var(--accent);}
   .opt .mk{width:24px;height:24px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);
     display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;}
-  .opt.ok{border-color:var(--good);background:rgba(52,211,153,.12);}
-  .opt.no{border-color:var(--bad);background:rgba(248,113,113,.1);}
+  .opt.ok{border-color:var(--good);background:rgba(34,157,112,.12);}
+  .opt.no{border-color:var(--bad);background:rgba(247,84,84,.1);}
   .opt:disabled{cursor:default;}
   .fb{margin-top:14px;padding:13px 15px;border-radius:10px;font-size:13.5px;display:none;line-height:1.6;}
-  .fb.ok{display:block;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);color:var(--good);}
-  .fb.no{display:block;background:rgba(248,113,113,.09);border:1px solid rgba(248,113,113,.3);color:#fca5a5;}
+  .fb.ok{display:block;background:rgba(34,157,112,.1);border:1px solid rgba(34,157,112,.35);color:var(--good);}
+  .fb.no{display:block;background:rgba(247,84,84,.09);border:1px solid rgba(247,84,84,.3);color:#f95656;}
   .fb b{color:var(--text);}
 
-  .prog{height:7px;background:#0c0f14;border-radius:99px;overflow:hidden;margin:10px 0 4px;}
+  .prog{height:7px;background:#f5f7f9;border-radius:99px;overflow:hidden;margin:10px 0 4px;}
   .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width .3s;}
 
   /* ---- 결과 ---- */
@@ -123,7 +123,7 @@
   .wrongbox h4{margin:0 0 8px;font-size:13px;color:var(--bad);}
   /* 오답노트는 그림·해설까지 들어가 길어진다 — 280px 상자 안에 가두지 않는다 */
   .wrongbox.review{max-height:none;overflow:visible;}
-  .wrongbox .rvcard{border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px;margin:10px 0;text-align:left;}
+  .wrongbox .rvcard{border:1px solid rgba(43,47,58,.18);border-radius:12px;padding:12px;margin:10px 0;text-align:left;}
   .wrongbox .rvcard div{border-bottom:none;padding:0;}
   .wrongbox .rvno{font-size:.8rem;opacity:.7;margin-bottom:6px;}
   .wrongbox .rvrow{font-size:.92rem;margin:4px 0;}
@@ -137,12 +137,32 @@
     border:1px solid var(--line);padding:11px 18px;border-radius:10px;font-size:13px;font-weight:700;
     z-index:999;display:none;box-shadow:0 6px 24px rgba(0,0,0,.4);}
   .toast.ok{border-color:var(--good);color:var(--good);}
-  .toast.no{border-color:var(--bad);color:#fca5a5;}
+  .toast.no{border-color:var(--bad);color:#f95656;}
 
   @media (max-width:600px){
     .qtext{font-size:15px;} h1{font-size:20px;}
     .opt{font-size:13.5px;padding:11px 12px;}
   }
+
+  /* ── 귀여운 키트 (lighten.py 2026-12-08) — 통통한 단추·둥근 카드 ── */
+  .panel,.card{border-width:2px;border-radius:24px;box-shadow:0 4px 0 #e8ebf2}
+  .tab{border-width:2px;border-radius:16px;font-weight:800;box-shadow:0 3px 0 #e8ebf2;transition:transform .07s,box-shadow .07s}
+  .tab:active{transform:translateY(3px);box-shadow:none}
+  .tab[aria-pressed="true"],.tab.on,.tab.active{box-shadow:0 3px 0 #3361e0}
+  .tab.arcade{background:#ffb020;color:#fff;border-color:#ffb020;box-shadow:0 3px 0 #e0900a}
+  .tab.arcade:hover{color:#fff;filter:brightness(1.05)}
+  .btn{border-radius:16px;font-weight:900;transition:transform .07s,box-shadow .07s}
+  .btn:not(.ghost):not(:disabled){box-shadow:0 4px 0 #3361e0}
+  .btn.ghost{border-width:2px;box-shadow:0 4px 0 #e8ebf2}
+  .btn.sec:not(:disabled){box-shadow:0 4px 0 #dfe3ec}
+  .btn.green:not(:disabled){box-shadow:0 4px 0 #11803a}
+  .btn.red:not(:disabled){box-shadow:0 4px 0 #b8304a}
+  .btn:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+  .choice{border-radius:16px;box-shadow:0 3px 0 #e8ebf2}
+  .choice.correct{box-shadow:0 3px 0 #58cc6a}
+  .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
+  /* 수업 슬라이드 칠판은 예전 어두운 변수 그대로 */
+  #bp,#bp-menu,.bp-ov{--bg:#0f1319;--panel:#171c25;--panel2:#1f2531;--line:#2c3442;--text:#e8ecf3;--sub:#8a94a6;--accent:#f59e0b;--accent2:#38bdf8;--good:#34d399;--bad:#f87171;--warn:#fbbf24}
 </style>
 </head>
 <body>
@@ -175,7 +195,7 @@
          슬라이드로 한 벌 더 연다(공용 board-pro.js). -->
     <div style="text-align:center;margin-bottom:18px">
       <button type="button" id="openBoard"
-        style="background:none;border:none;color:var(--sub,#8a94a6);font-size:.86rem;cursor:pointer;padding:6px">
+        style="background:none;border:none;color:var(--sub,#5f667a);font-size:.86rem;cursor:pointer;padding:6px">
         📽️ 수업 슬라이드 열기 (선생님용) →</button>
     </div>
   </div>
