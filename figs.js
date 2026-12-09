@@ -7,10 +7,12 @@
        cards — index.html 의 LEARN[영역].cards[].h 와 **똑같이**. 그 카드 제목 바로 아래에 그림이 붙는다.
      순서 = 한 카드 안에서 그림이 나오는 순서.
 
-   근거: 기계제도(서울교과서 2015개정) Ⅰ-6 표면 거칠기(77~83쪽) · Ⅰ-7 치수 공차와 끼워맞춤(90~99쪽) ·
-         Ⅰ-8 기하 공차(108~123쪽). 교과서 그림은 모양 확인용으로만 보고 새로 그렸다.
+   근거: 기계제도(2022 개정, 웅보 김승주 외) Ⅰ-6 표면 거칠기(80~94쪽) · Ⅰ-7 치수 공차와 끼워 맞춤(95~109쪽) ·
+         Ⅰ-8 기하 공차(110~126쪽) — 옛 근거: 서울교과서 2015개정 Ⅰ-6(77~83쪽) · Ⅰ-7(90~99쪽) · Ⅰ-8(108~123쪽).
+         교과서 그림은 모양 확인용으로만 보고 새로 그렸다.
+         최대 높이 거칠기는 2022 교과서·KS B ISO 4287 대로 Rz(옛 Ry), 10점 평균 거칠기는 옛 표기 Rz (2026-12-09).
    수치: IT 막대는 index.html 의 IT_TABLE(KS B 0401) 값 그대로. φ45 H7/g6 · k6 · p6 의 허용차는
-         이 도구의 카드·문항에 있는 교과서 예제 값. 축 기준식의 G·K·P 는 위치만 보이는 개념도(수치 없음).
+         이 도구의 카드·문항에 있는 계산 예제 값(2022 교과서에는 없는 예제). 축 기준식의 G·K·P 는 위치만 보이는 개념도(수치 없음).
          거칠기 곡선의 모양 · 공차 기입 틀의 0.011/0.02 는 예시.
    정답 유출: 슬라이드의 빈칸·퀴즈 답이 되는 글자는 ans:true — 슬라이드는 labels:false 로 불러 ? 로 가린다.
    ══════════════════════════════════════════════════════════════ */
@@ -31,7 +33,7 @@ var FIGS = (function () {
   function wave(x0, x1, y0, f, o) { return F.poly(sample(x0, x1, y0, f, 1.5), o); }
   function S2(u, k, ph) { return Math.sin(2 * Math.PI * k * u + (ph || 0)); }
 
-  /* 거칠기 곡선 하나를 세 그림(Ra·Ry·Rz)이 함께 쓴다 */
+  /* 거칠기 곡선 하나를 세 그림(Ra·Rz 최대 높이·10점 평균)이 함께 쓴다 */
   var RX0 = 40, RX1 = 392;
   function rough(u) { return 22 * S2(u, 3.3, 0.3) + 13 * S2(u, 7.9, 1.1) + 6.5 * S2(u, 15.7, 2.3); }
   function roughPts(y0) { return sample(RX0, RX1, y0, rough, 1); }
@@ -130,12 +132,12 @@ var FIGS = (function () {
     } },
 
   ry: { cards: ['거칠기를 나타내는 3가지 값 (KS B ISO 4287)'],
-    cap: 'Ry(최대 높이 거칠기) — 가장 높은 산봉우리와 가장 깊은 골바닥의 높이 차, Ry = Rp + Rv',
+    cap: 'Rz(최대 높이 거칠기, 옛 표기 Ry) — 가장 높은 산봉우리와 가장 깊은 골바닥의 높이 차, Rz = Rp + Rv',
     draw: function () {
       var M = 128, p = roughPts(M), e = extrema(p);
       var top = Math.min.apply(null, e.hi.map(function (q) { return q[1]; })),
           bot = Math.max.apply(null, e.lo.map(function (q) { return q[1]; }));
-      var s = t(24, 30, 'Ry = Rp + Rv', { b: 1, size: 17, c: C.orange });
+      var s = t(24, 30, 'Rz = Rp + Rv  (옛 표기 Ry)', { b: 1, size: 17, c: C.orange });
       s += line(RX0, top, 468, top, { c: C.sub, w: 1.2 }) + line(RX0, bot, 468, bot, { c: C.sub, w: 1.2 });
       s += line(RX0 - 6, M, 430, M, { c: C.sub, w: 1.4, dash: '6 4' });
       s += F.poly(p, { w: 2 });
@@ -143,26 +145,26 @@ var FIGS = (function () {
       s += arrow(412, M, 412, top, { w: 1.4, head: 9 }) + t(418, (M + top) / 2 + 2, 'Rp', { b: 1, size: 15 });
       s += arrow(412, M, 412, bot, { w: 1.4, head: 9 }) + t(418, (M + bot) / 2, 'Rv', { b: 1, size: 15 });
       s += arrow(456, top, 456, bot, { w: 1.8, head: 10, both: 1, c: C.orange });
-      s += t(448, bot + 14, 'Ry', { b: 1, size: 16, c: C.orange, a: 'm' });
+      s += t(448, bot + 14, 'Rz', { b: 1, size: 16, c: C.orange, a: 'm' });
       s += refLen(bot + 34);
       return F.svg(480, bot + 52, s);
     } },
 
   rz: { cards: ['거칠기를 나타내는 3가지 값 (KS B ISO 4287)'],
-    cap: 'Rz(10점 평균 거칠기) — 높은 봉우리 5개의 평균과 깊은 골 5개의 평균의 차',
+    cap: '10점 평균 거칠기(옛 표기 Rz) — 높은 봉우리 5개의 평균과 깊은 골 5개의 평균의 차. 지금 ISO 에서는 빠짐',
     draw: function () {
       var M = 128, p = roughPts(M), e = extrema(p);
       var hi = e.hi.slice().sort(function (a, b) { return a[1] - b[1]; }).slice(0, 5),
           lo = e.lo.slice().sort(function (a, b) { return b[1] - a[1]; }).slice(0, 5);
       var ah = hi.reduce(function (a, q) { return a + q[1]; }, 0) / 5,
           al = lo.reduce(function (a, q) { return a + q[1]; }, 0) / 5;
-      var s = t(24, 30, 'Rz = 봉우리 5개 평균 − 골 5개 평균', { b: 1, size: 17, c: C.purple });
+      var s = t(24, 30, '10점 평균 = 봉우리 5개 평균 − 골 5개 평균', { b: 1, size: 17, c: C.purple });
       s += line(RX0 - 6, M, RX1 + 6, M, { c: C.grayM, w: 1.2, dash: '6 4' });
       s += F.poly(p, { w: 2 });
       s += line(RX0, ah, 440, ah, { c: C.orange, w: 1.4, dash: '6 4' }) + line(RX0, al, 440, al, { c: C.green, w: 1.4, dash: '6 4' });
       hi.forEach(function (q) { s += dot(q[0], q[1], 4.5, C.orange); });
       lo.forEach(function (q) { s += dot(q[0], q[1], 4.5, C.green); });
-      s += arrow(432, ah, 432, al, { both: 1, w: 1.8, head: 10, c: C.purple }) + t(442, (ah + al) / 2, 'Rz', { b: 1, c: C.purple });
+      s += arrow(432, ah, 432, al, { both: 1, w: 1.8, head: 10, c: C.purple }) + t(442, (ah + al) / 2, '10점', { b: 1, c: C.purple });
       var ly = Math.max.apply(null, p.map(function (q) { return q[1]; })) + 28;
       s += dot(40, ly, 5, C.orange) + t(52, ly, '높은 봉우리 5개', { size: 14 });
       s += dot(214, ly, 5, C.green) + t(226, ly, '깊은 골 5개', { size: 14 });
