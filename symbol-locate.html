@@ -1,0 +1,94 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>도면에서 기호와 지시 위치 찾기 · 기계제도 기호</title><style>:root{--ink:#18303c;--blue:#194d64;--pale:#eaf3f4}*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:16px/1.55 system-ui,"맑은 고딕",sans-serif}main{max-width:870px;margin:auto;padding:1rem}header,section{background:white;margin:.8rem 0;padding:clamp(1rem,4vw,2rem);border:1px solid #c3cfd1;border-radius:10px}header{border-top:5px solid var(--blue)}h1,h2,h3{line-height:1.32;margin:.55rem 0}a{color:var(--blue);font-weight:650}button,nav a{color:var(--blue);font:inherit;font-weight:650;background:white;border:1px solid #9cafb5;border-radius:5px;cursor:pointer;padding:.35rem .75rem}button:disabled{opacity:.45;cursor:default}nav,.controls,.identity{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.slide{margin:.65rem 0;padding:.75rem 1rem;background:var(--pale);border-left:4px solid var(--blue)}.slide p,.task-row p{margin:.35rem 0}button.primary{color:white;background:var(--blue)}label{display:block;font-weight:650;margin:.7rem 0}.identity label{flex:1 1 75px}input,textarea{width:100%;display:block;font:inherit;padding:.4rem;border:1px solid #74878d;border-radius:4px}textarea{min-height:4.3rem}.write{height:1.9rem;border-bottom:1px solid #92a1a4}.task-row{margin:1rem 0}.paper{display:none}[hidden]{display:none!important}.model{margin:.6rem 0;padding:.45rem .65rem;border:1px solid #b5c5c9}.model p{margin:.25rem 0}.model table{width:100%;border-collapse:collapse;font-size:.95em}.model td,.model th{text-align:left;border:1px solid #a7b4b8;padding:.25rem}.model svg{display:block;margin:auto;width:100%;max-width:600px;height:auto}.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.6rem}.module-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+@page{size:A4 portrait;margin:12mm}@media print{body,main,#worksheet{background:white;color:black;padding:0;margin:0;border:none;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}.paper{display:block}h2{font-size:15pt;margin:0 0 1mm}.model,.task-row{break-inside:avoid}.model{font-size:9pt;line-height:1.3;margin:1.5mm 0;padding:1.5mm 3mm}.model svg{width:118mm}.model table{font-size:8.5pt}.model td,.model th{padding:.5mm 1.5mm}.tables{grid-template-columns:1fr 1fr;gap:3mm}.task-row{margin:1.6mm 0}.task-row p{font-size:10pt;margin:0}.task-row b{font-size:11pt}.write{height:6.2mm}p.paper{font-size:10pt;margin:1mm 0}}
+.quick{border-top:1px solid #c4cfd3;padding:.8rem 0}.quick p{margin:.3rem 0}.quick button{margin:.25rem .4rem .25rem 0}.quick [role=status]{color:#234e61;font-weight:650}.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.2rem 1.4rem}</style></head>
+<body><main><header><a href="index.html">기계제도 기호 마스터 홈</a><p>기계제도 기호 · 집중 수업 1~2차시 · 학기 편성 1~5주</p><h1>도면에서 기호와 지시 위치 찾기</h1><p>가상 모터 고정판 도면에서 지시선 화살표가 닿은 곳을 먼저 찾고, 그다음 기호와 수치를 읽으세요. 같은 숫자라도 기호와 닿은 위치가 다르면 다른 대상을 뜻합니다.</p><p class="screen">기존 과목 홈의 「표면 거칠기」 배우기(다듬질 기호·표면의 결 지시 기호)와 함께 쓰세요. 4주 표면 지시 판독 전에 그 영역을 먼저 훑으면 좋습니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#practice">주차별 연습</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>1주 · 1차시</small><h3>지시선은 화살표가 닿은 곳을 가리킨다</h3><p>지시선 한쪽 끝은 형상에 닿고, 다른 쪽 끝의 가로 선 위에 기호와 수치를 씁니다. 끝이 외형선이나 원 둘레에 닿으면 화살표, 면 안쪽을 가리키면 검은 점으로 끝냅니다.</p><p>읽는 순서는 ① 화살표 끝을 따라가 닿은 선을 찾는다 → ② 그 선이 구멍·모서리·면 중 무엇의 일부인지 정한다 → ③ 기호와 수치를 읽는다입니다. 시범: 학습지 ③은 화살표가 가운데 큰 원 둘레에 닿으므로 그 구멍에 대한 지시입니다.</p><p><b>수치부터 읽고 가까운 형상을 대상으로 고르면 어떤 실수가 생길까요?</b></p></article>
+<article class="slide" hidden><small>2주 · 1차시</small><h3>φ는 원 전체, R은 원호</h3><p>φ12는 지름이 12 mm인 원(구멍이나 축)입니다. R12는 반지름이 12 mm인 원호로, 모서리 둥글기처럼 원의 일부에 씁니다. 원호가 반원(180°) 이하이면 R로, 그보다 크면 φ로 적는 것이 원칙입니다.</p><p>수치 앞의 「2×」, 「4×」는 같은 형상이 몇 곳인지 알려 줍니다(2-φ12처럼 쓰기도 합니다). 시범: 학습지 ①의 4×R12는 네 모서리의 원호이고, 그 원호를 원으로 이으면 지름이 24 mm입니다.</p><p><b>①과 ②는 둘 다 12인데, 왜 하나는 구멍이 아니라 모서리일까요?</b></p></article>
+<article class="slide" hidden><small>3주 · 2차시</small><h3>외형과 단면에서 같은 형상 맞추기</h3><p>정면도에서 원으로 보이던 구멍은 단면도에서 두 평행선으로 보입니다. 단면에서는 둥근 모양이 안 보이므로 지름 치수 앞에 φ를 붙여 원통이라는 것을 알립니다. 학습지 ③과 ⑤는 같은 구멍의 φ30입니다.</p><p>반대로 같은 숫자가 다른 대상을 뜻하기도 합니다. ①의 R12, ②의 φ12, ④의 12(기호 없는 판 두께)는 숫자만 같습니다. 숫자보다 기호와 화살표·치수 보조선이 닿은 곳을 먼저 봅니다.</p><p><b>④의 12가 판 두께라는 것은 어느 선을 보고 알 수 있나요?</b></p></article>
+<article class="slide" hidden><small>4주 · 2차시</small><h3>표면 지시 기호가 붙은 면 찾기</h3><p>표면 지시 기호(√ 모양)는 지시할 면의 외형선이나 그 면에 닿은 지시선 끝에 둡니다. 짧은 다리 쪽을 막는 가로 막대가 있으면 「깎아 내는 가공이 필요」, 작은 원이 있으면 「깎아 내지 말 것」을 뜻합니다.</p><p>Ra는 산술평균 거칠기로 단위는 μm이며, 적힌 값은 그 면이 넘으면 안 되는 거칠기입니다. 값이 작을수록 더 매끄럽게 가공합니다. 시범: ⑦은 뒷면(설치면) Ra 3.2, ⑧은 구멍 안쪽 면 Ra 1.6이라 구멍 안쪽을 더 매끄럽게 다듬습니다.</p><p><b>⑧의 지시선이 단면의 빈 구멍 쪽에서 선에 닿는 까닭은 무엇일까요?</b></p></article>
+<article class="slide" hidden><small>5주 · 2차시</small><h3>짝의 판독표를 위치·기호·의미로 검토하기</h3><p>판독표의 한 행에는 「어느 선이나 면(위치) · 어떤 기호와 수치 · 무슨 뜻」이 하나씩 짝지어져야 합니다. 「구멍」, 「옆면」처럼 둘 이상에 해당하는 말은 모호하므로 「정면도 왼쪽·오른쪽 관통 구멍 2개」처럼 고칩니다.</p><p>틀린 행을 고칠 때는 근거를 붙입니다. 예: 「① 반지름 12 구멍 4개」 → 「① 화살표가 오른쪽 위 모서리 원호에 닿고 4×가 있으므로 네 모서리의 반지름 12 mm 둥글기」.</p><p><b>짝의 해석이 나와 다를 때, 누가 맞는지 무엇으로 확인하나요?</b></p></article><div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
+<section id="practice"><h2>주차별 연습</h2><p>한 문항씩 풀어 보세요. 한 번 고르면 풀이가 나옵니다. 같은 원리를 학습지 도면에 적용합니다.</p><div class="practice-grid"><div class="quick" data-correct="0" data-explanation="화살표가 원 둘레에 닿았으므로 대상은 그 원(구멍)이고, φ8은 그 구멍의 지름입니다."><small>1주 · 지시선 위치</small><p><b>지시선 화살표가 작은 원 둘레에 닿고 가로 선 위에 「φ8」이 있다. 무엇을 지시하나?</b></p><button type="button">그 구멍의 지름 8 mm</button><button type="button">가장 가까운 바깥 모서리 길이 8 mm</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="R은 반지름입니다. 반지름 15 mm 원호를 원으로 이으면 지름은 30 mm입니다."><small>2주 · 지름·반지름</small><p><b>모서리에 「R15」가 적혀 있다. 이 원호를 원으로 이었을 때의 지름은?</b></p><button type="button">15 mm</button><button type="button">30 mm</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="단면에서는 구멍이 두 평행선으로 보여 둥근 모양을 알 수 없으므로 φ로 원통임을 알립니다."><small>3주 · 외형과 단면</small><p><b>단면도에서 구멍 치수 앞에 φ를 붙이는 까닭은?</b></p><button type="button">단면에서는 둥근 모양이 보이지 않아서</button><button type="button">판 두께와 구별하려고 일부러 크게 쓰려고</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="Ra 값은 넘으면 안 되는 거칠기이므로 0.8인 면이 6.3인 면보다 더 매끄러워야 합니다."><small>4주 · 표면 지시</small><p><b>가로 막대가 있는 √ 기호에 Ra 0.8이 적힌 면은 Ra 6.3인 면보다?</b></p><button type="button">더 거칠게 가공한다</button><button type="button">더 매끄럽게 가공한다</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="화살표가 모서리 원호에 닿고 R이 붙었으므로 구멍이 아니라 네 모서리의 둥글기입니다."><small>5주 · 짝의 판독 검토</small><p><b>짝이 ①의 「4×R12」를 「반지름 12 구멍 4개」라고 적었다. 고칠 점은?</b></p><button type="button">구멍이 아니라 네 모서리의 원호다</button><button type="button">반지름이 아니라 지름 12다</button><p role="status"></p></div></div></section>
+<section id="worksheet"><h2>도면 기호 판독 학습지</h2><p class="paper">기계제도 기호 1~2차시 · 1~5주　반 ______　번호 ______　이름 ____________</p><div class="model"><svg viewBox="0 0 440 196" role="img" aria-labelledby="platetitle platedesc"><title id="platetitle">가상 모터 고정판의 정면도와 단면 A-A</title><desc id="platedesc">가로 120, 세로 70인 판의 정면도. 네 모서리는 4×R12, 좌우에 2×φ12 구멍, 가운데에 φ30 구멍이 있다. 가운데를 세로로 자른 단면 A-A에서 판 두께 12, 구멍 φ30, 구멍 앞쪽 입구 모따기 C1, 뒷면 표면 지시 Ra 3.2, 구멍 안쪽 면 표면 지시 Ra 1.6이 지시선으로 표시되어 있다.</desc><defs><marker id="ar" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="7" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 3L0 6z" fill="#1d4350"/></marker><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="#1d4350" stroke-width=".8"/></pattern></defs>
+<g fill="none" stroke="#1d4350" stroke-width="2"><rect x="30" y="30" width="180" height="105" rx="18"/><circle cx="52.5" cy="82.5" r="9"/><circle cx="187.5" cy="82.5" r="9"/><circle cx="120" cy="82.5" r="22.5"/><path d="M300 30H318V60H303L300 57Z M300 108L303 105H318V135H300Z" fill="url(#hatch)"/></g>
+<g fill="none" stroke="#1d4350" stroke-width=".8" stroke-dasharray="7 2 1.5 2"><path d="M40 82.5H65M52.5 70V95M175 82.5H200M187.5 70V95M92 82.5H148M292 82.5H326"/><path d="M120 26V139"/></g>
+<g fill="none" stroke="#1d4350" stroke-width="2.4"><path d="M120 18V27M120 138V147"/></g>
+<g fill="none" stroke="#1d4350" stroke-width=".9"><path d="M120 20H134M120 145H134" marker-end="url(#ar)"/><path d="M30 122V160M210 122V160M211 30H238M211 135H238M300 29V13M318 29V13"/><path d="M31 156H209M234 31V134" marker-start="url(#ar)" marker-end="url(#ar)"/><path d="M288 17H299M330 17H319" marker-end="url(#ar)"/><path d="M299 60H285M299 105H285"/><path d="M289 61V104" marker-start="url(#ar)" marker-end="url(#ar)"/><path d="M262 14H226L204 36" marker-end="url(#ar)"/><path d="M8 178H40L46 89.5" marker-end="url(#ar)"/><path d="M58 14H94L103.6 66" marker-end="url(#ar)"/><path d="M250 128H272L301 104" marker-end="url(#ar)"/><path d="M352 40L319 45" marker-end="url(#ar)"/><path d="M352 80L312 61.2" marker-end="url(#ar)"/><path d="M352 40L346 30M352 40L364 18H394M346 30H358M352 80L346 70M352 80L364 58H394M346 70H358"/></g>
+<g fill="#153546" font-size="11"><text x="138" y="24">A</text><text x="138" y="149">A</text><text x="70" y="152">120</text><text x="218" y="86">70</text><text x="228" y="11">① 4×R12</text><text x="8" y="174">② 2×φ12</text><text x="58" y="11">③ φ30</text><text x="290" y="9">④ 12</text><text x="250" y="86">⑤ φ30</text><text x="250" y="124">⑥ C1</text><text x="362" y="14">⑦ Ra 3.2</text><text x="362" y="54">⑧ Ra 1.6</text><text x="96" y="192" font-weight="700">정면도</text><text x="284" y="160" font-weight="700">단면 A-A</text><text x="262" y="176" font-size="9">왼쪽이 앞면, 오른쪽이 뒷면(설치면)</text><text x="262" y="188" font-size="9">모따기는 알아보기 쉽게 크게 그림</text></g></svg>
+<div class="tables"><table><thead><tr><th>기호</th><th>풀이</th></tr></thead><tbody><tr><td>φ</td><td>원 전체의 지름</td></tr><tr><td>R</td><td>원호의 반지름</td></tr><tr><td>n×</td><td>같은 형상 n곳</td></tr><tr><td>C</td><td>45° 모따기의 길이</td></tr><tr><td>√와 가로 막대, Ra</td><td>깎아 내는 가공이 필요, Ra(μm)는 넘으면 안 되는 거칠기</td></tr></tbody></table>
+<table><thead><tr><th>번호</th><th>짝이 쓴 판독표(검토용)</th></tr></thead><tbody><tr><td>①</td><td>반지름 12인 구멍 4개</td></tr><tr><td>②</td><td>지름 12 구멍</td></tr><tr><td>⑤</td><td>판 두께 30</td></tr><tr><td>⑥</td><td>구멍 앞쪽 입구의 45° 모따기 1 mm</td></tr><tr><td>⑧</td><td>Ra 1.6 · 뒷면</td></tr></tbody></table></div></div>
+<div class="task-row"><b>1주 · 지시선 위치 표시도</b><p>①②③의 화살표가 닿은 선이 원 둘레인지 모서리 원호인지 쓰고, 각 행을 「기호 · 수치 · 대상 형상」으로 나누어 적으세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>2주 · 지름·반지름 판독 카드</b><p>①과 ②는 둘 다 12입니다. 각각 가리키는 원 또는 원호, 개수, 지름으로 바꾼 크기를 적으세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>3주 · 형상별 기호 대응표</b><p>③과 ⑤의 φ30이 같은 구멍인 근거를 쓰고, ④의 12가 ①·②의 12와 다른 대상인 까닭을 치수 보조선으로 설명하세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>4주 · 표면 지시 판독 메모</b><p>⑦과 ⑧이 가리키는 면을 단면도에서 짚어 이름을 쓰고, 풀이표와 대조해 어느 면을 더 매끄럽게 가공하는지 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>5주 · 도면 기호 판독표</b><p>짝이 쓴 판독표에서 틀리거나 모호한 행을 세 개 이상 찾아, 위치·기호·의미가 대응하는 문장으로 고치고 근거를 붙이세요.</p><div class="write"></div><div class="write"></div></div>
+<button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>개인 파일 과제 · 도면 기호 판독표</h2><a href="#worksheet">모터 고정판 도면과 풀이표 다시 보기</a><form id="answer" data-tool="symbollocate" data-task="기계제도 기호 1~2차시 · 도면에서 기호와 지시 위치 찾기"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<label>1주 · 지시선 위치 표시도<textarea name="part1" placeholder="①②③의 화살표가 닿은 선(원 둘레·모서리 원호)을 쓰고, 각 행을 기호 · 수치 · 대상 형상으로 나누어 적으세요." maxlength="600" required></textarea></label>
+<label>2주 · 지름·반지름 판독 카드<textarea name="part2" placeholder="①과 ②가 가리키는 원 또는 원호, 개수, 지름으로 바꾼 크기를 적으세요." maxlength="600" required></textarea></label>
+<label>3주 · 형상별 기호 대응표<textarea name="part3" placeholder="③과 ⑤의 φ30이 같은 구멍인 근거와, ④의 12가 ①·②의 12와 다른 대상인 까닭을 쓰세요." maxlength="600" required></textarea></label>
+<label>4주 · 표면 지시 판독 메모<textarea name="part4" placeholder="⑦과 ⑧이 가리키는 면의 이름과, 어느 면을 더 매끄럽게 가공하는지 Ra 값을 근거로 쓰세요." maxlength="600" required></textarea></label>
+<label>5주 · 도면 기호 판독표<textarea name="part5" placeholder="짝의 판독표에서 틀리거나 모호한 행을 세 개 이상 골라, 위치·기호·의미가 대응하는 문장으로 고치고 근거를 붙이세요." maxlength="800" required></textarea></label><button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 파일을 선생님이 안내한 곳에 제출하세요.</p></form></section><nav class="module-nav screen" aria-label="과목 안 이동"><a href="index.html">← 기계제도 기호 마스터 홈(표면 거칠기·치수공차·기하 공차 배우기)</a></nav></main><script>'use strict';
+const slides = Array.from(document.querySelectorAll('.slide'));
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+
+function showSlide(index) {
+  current = index;
+  slides.forEach((slide, i) => slide.hidden = i !== index);
+  document.querySelector('#position').textContent = (index + 1) + ' / ' + slides.length;
+  prev.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+}
+prev.addEventListener('click', () => showSlide(current - 1));
+next.addEventListener('click', () => showSlide(current + 1));
+showSlide(0);
+
+document.querySelectorAll('.quick').forEach(card => {
+  const choices = card.querySelectorAll('button');
+  choices.forEach((button, index) => button.addEventListener('click', () => {
+    for (const choice of choices) choice.disabled = true;
+    const result = card.querySelector('[role=status]');
+    const correct = index === Number(card.dataset.correct);
+    result.textContent = (correct ? '맞았습니다. ' : '다시 살펴보세요. ') + card.dataset.explanation;
+  }));
+});
+document.querySelector('#print').addEventListener('click', () => window.print());
+
+const form = document.querySelector('#answer');
+let previous = '';
+let id = '';
+form.addEventListener('input', event => event.target.setCustomValidity(''));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  for (const field of form.querySelectorAll('[required]')) {
+    if (!field.value.trim()) {
+      field.setCustomValidity('내용을 입력하세요.');
+      field.reportValidity();
+      return;
+    }
+  }
+  const read = key => form.elements.namedItem(key).value.trim();
+  const answers = Array.from(form.querySelectorAll('textarea'), field =>
+    field.labels[0].textContent.trim() + ' · ' + field.value.trim());
+  const payload = {type:'practice-answer-v1', tool:form.dataset.tool, cls:read('cls'), num:read('num'),
+    name:read('student'), task:form.dataset.task, answers};
+  const signature = JSON.stringify(payload);
+  if (previous !== signature) { id = crypto.randomUUID(); previous = signature; }
+  const file = new Blob([JSON.stringify({...payload,id},null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = [payload.cls,payload.num,payload.name,payload.tool].join('_').replace(/[<>:"/\\|?*]/g,'_') + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  document.querySelector('#status').textContent = '답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+});</script>
+<script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
