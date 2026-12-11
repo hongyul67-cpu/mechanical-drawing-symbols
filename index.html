@@ -180,6 +180,7 @@
       <div style="font-size:15px;font-weight:800;">📐 학기 수업 · 1~5주</div>
       <div class="sub" style="font-size:12.5px;">설명 슬라이드 · 주차별 연습 · A4 학습지 · 개인 파일 과제</div>
       <p style="margin:8px 0 0;"><a href="symbol-locate.html" style="font-weight:700;color:var(--accent2);">1~2차시 · 도면에서 기호와 지시 위치 찾기 수업 및 파일 과제 →</a></p>
+<details class="lesson-files" style="margin:.5rem 0 1rem"><summary style="padding:.7rem .3rem;cursor:pointer;font-weight:700">1~5주 인쇄 자료와 연계 수업</summary><div style="display:flex;gap:.45rem;flex-wrap:wrap;margin:.7rem 0"><a href="handout/w01.html" style="display:block;background:#edf4f9;border-radius:7px;color:#124568;padding:.65rem">1주 · 지시선 위치 표시도</a><a href="handout/w02.html" style="display:block;background:#edf4f9;border-radius:7px;color:#124568;padding:.65rem">2주 · 지름·반지름 판독 카드</a><a href="handout/w03.html" style="display:block;background:#edf4f9;border-radius:7px;color:#124568;padding:.65rem">3주 · 형상별 기호 대응표</a><a href="handout/w04.html" style="display:block;background:#edf4f9;border-radius:7px;color:#124568;padding:.65rem">4주 · 표면 지시 판독 메모</a><a href="handout/w05.html" style="display:block;background:#edf4f9;border-radius:7px;color:#124568;padding:.65rem">5주 · 도면 기호 판독표</a><a style="padding:.65rem" href="handout/m1-plus.html">양면 보충지</a></div><p>관련 과목 · <a href="https://hongyul67-cpu.github.io/manual-assembly-master/">기계수동조립</a> · <a href="https://hongyul67-cpu.github.io/machining-master/">기계공작법</a> · <a href="https://hongyul67-cpu.github.io/welding-master/">용접</a></p></details>
     </div>
     <div class="panel">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -1056,6 +1057,10 @@ span.gi-veil{display:inline-block}
       return { icon:'📐', title:u, desc:'슬라이드 '+list.length+'장 · '+list[0].t,
                run:{ kind:'lesson', deck:list } };
     });
+    var requested = Number(new URLSearchParams(location.search).get('board'));
+    if (Number.isInteger(requested) && requested > 0 && requested <= ALL.length) {
+      menu.unshift({icon:'📍',wide:true,title:'이번 주 강의 · '+requested+'장',desc:ALL[requested-1].t,run:{kind:'lesson',deck:ALL.slice(requested-1)}});
+    }
     menu.push({ icon:'📚', wide:true, title:'전체 이어서 ('+ALL.length+'장)',
                 desc:'표면 거칠기부터 기하 공차까지 순서대로 진행합니다.',
                 run:{ kind:'lesson', deck:ALL } });
@@ -1079,5 +1084,16 @@ span.gi-veil{display:inline-block}
 <script src="https://hongyul67-cpu.github.io/links/reset.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script>
+<script>
+window.addEventListener('load',function(){
+  var b = Number(new URLSearchParams(location.search).get('board'));
+  if (Number.isInteger(b) && b>0 && b<=(window.LESSON||[]).length && window.BoardPro) {
+    document.getElementById('openBoard').click();
+    var button = document.querySelector('#bp-grid button[data-k="0"]');
+    if(button && button.textContent.includes('이번 주 강의')) button.click();
+  }
+});
+</script>
 </body>
 </html>

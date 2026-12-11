@@ -14,3 +14,31 @@
 }
 
 .paper-focus{margin:1rem auto}.paper-focus table{width:100%;border-collapse:collapse;table-layout:fixed}.paper-focus th,.paper-focus td{border:1px solid #91a4b1;text-align:left;padding:.2rem}.paper-focus th:first-child{width:15%}.paper-focus th:nth-child(2){width:34%}.paper-focus h3{margin:.4rem 0;font-size:11pt}@media print{.paper-focus{margin:3mm 0 0;break-inside:avoid}.paper-focus th,.paper-focus td{font-size:10pt;padding:1mm;height:9.4mm}}
+/* 주차별 자료 */
+@media screen{
+.weekly-guide{margin:1.3rem 0 .6rem;padding:clamp(.65rem,2vw,1.3rem);background:#f3f7fb;border:1px solid #d6e1eb;border-radius:12px;color:#16364a;line-height:1.65;min-width:0;font-size:1rem;text-align:left}
+.weekly-guide h4{font-size:1.14rem;margin:1rem 0 .5rem;line-height:1.45;color:#123f61}
+.weekly-guide h4:first-child{margin-top:0}
+.weekly-guide p,.weekly-guide h4{overflow-wrap:anywhere;word-break:keep-all}
+.weekly-guide p{margin:.55rem 0;color:#16364a;font-size:1rem}
+.weekly-guide a,.answer-note a{color:#064d77;font-weight:700;text-decoration:underline;text-underline-offset:.17em}
+.weekly-guide .go{display:flex;flex-wrap:wrap;gap:.4rem}
+.weekly-guide .go a{display:block;background:#fff;color:#144361;border:1px solid #83a1ba;padding:.55rem .65rem;border-radius:8px;text-decoration:none}
+.weekly-guide .go a:first-child{background:#154e76;color:#fff}
+.weekly-guide .go a:hover{box-shadow:inset 0 0 0 2px #6c9eb9}
+.weekly-guide .guide-ref{overflow-x:auto;margin:.6rem 0;background:white;border-radius:8px;padding:.5rem;max-width:100%;box-sizing:border-box}
+.weekly-guide .guide-ref .hd-cap{font-weight:700}
+.weekly-guide .guide-ref svg{min-width:630px;max-width:none}
+.weekly-guide .guide-ref table{min-width:440px;width:100%;border-collapse:collapse;table-layout:auto}
+.weekly-guide .guide-ref th,.weekly-guide .guide-ref td{font-size:.98rem;padding:.45rem;text-align:left;word-break:keep-all;border:1px solid #9aacba;line-height:1.5;color:#16364a}
+.weekly-guide .guide-ref th{background:#e9eff5}
+.answer-note{margin-top:1rem;line-height:1.5;font-size:1rem}
+[id^=response-],[id^=quick-]{scroll-margin-top:5rem}
+#practice .quick{scroll-margin-top:4.5rem}
+#practice .quick button{white-space:normal}
+#practice.material .quick{border-top:1px solid #afc2d4;padding:1rem 0}
+#practice.material .quick button{margin:.3rem .3rem .2rem 0;min-height:44px}
+#practice.material .quick [role=status]:not(:empty){background:#edf4f8;border-left:3px solid #39739a;padding:.75rem}
+@media(max-width:760px){.weekly-guide .guide-ref:before{display:block;content:"표와 그림은 옆으로 밀어 보세요.";color:#42647c;font-size:.88rem}.weekly-guide{margin-inline:0}#slides article{min-width:0;max-width:100%;box-sizing:border-box}}
+}
+@media print{.weekly-guide,.answer-note,#practice{display:none!important}}
