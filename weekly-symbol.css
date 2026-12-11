@@ -1,0 +1,16 @@
+/* 모듈 앞쪽은 배부 도면, 뒤쪽은 학생 기록지 */
+@media print {
+  #worksheet .model{font-size:11pt;line-height:1.42;padding:2mm 3mm;margin-top:4mm}
+  #worksheet .model svg,#worksheet .model svg.tool{width:177mm;max-width:none;height:auto}
+  #worksheet .model svg text{font-size:11px}
+  #worksheet .model table{font-size:10.5pt;line-height:1.38}
+  #worksheet .model td,#worksheet .model th{padding:1.3mm 1.6mm}
+  #worksheet .tables{gap:3mm}
+  #worksheet h2.paper{break-before:page;font-size:13pt;margin-bottom:2mm}
+  #worksheet .task-row{margin:0 0 2mm}
+  #worksheet .task-row b{font-size:11.5pt}
+  #worksheet .task-row p,#worksheet .paper{font-size:10.5pt;line-height:1.3}
+  #worksheet .write{height:8.6mm;border-color:#677682}
+}
+
+.paper-focus{margin:1rem auto}.paper-focus table{width:100%;border-collapse:collapse;table-layout:fixed}.paper-focus th,.paper-focus td{border:1px solid #91a4b1;text-align:left;padding:.2rem}.paper-focus th:first-child{width:15%}.paper-focus th:nth-child(2){width:34%}.paper-focus h3{margin:.4rem 0;font-size:11pt}@media print{.paper-focus{margin:3mm 0 0;break-inside:avoid}.paper-focus th,.paper-focus td{font-size:10pt;padding:1mm;height:9.4mm}}
