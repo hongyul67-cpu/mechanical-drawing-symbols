@@ -610,6 +610,41 @@ L.push({
   anse: '공차 영역이 원통(원) 모양임을 뜻한다(예: φ0.02). 구멍의 위치도에 자주 쓴다.'
 });
 
+/* 원래 장마다 학생 PC·A4 활동지 주소(bp-sheet)를 고정하고, 이 장을 인용하는 주차 모듈 자료와
+   같은 단원의 앞뒤 장을 '관련 자료'로 잇는다(12-14). 주차 자료는 사례가 달라 '응용'으로 표시한다. */
+(function(){
+  var PREFIX="drawing-symbols-mark-", PAGE="symbol-locate.html", PLUS="handout/m1-plus.html", WEEKS={"11": [1], "15": [2], "12": [3], "7": [4], "8": [5]}, PLUSAT=[15];
+  var pad=function(w){ return (w<10?'0':'')+w; };
+  L.forEach(function(s,i){
+    var n=i+1, m=[];
+    s.materialId=PREFIX+n;
+    (WEEKS[n]||[]).forEach(function(w){
+      m.push({label:'응용 · '+w+'주 모듈 설명 장', url:PAGE+'?w='+w+'#slides'});
+      m.push({label:'응용 · '+w+'주 짝 PC 실습', url:'handout/class-w'+pad(w)+'.html#practice'});
+      m.push({label:'응용 · '+w+'주 유인물 A4', url:'handout/w'+pad(w)+'.html'});
+    });
+    if(PLUSAT.indexOf(n)>=0) m.push({label:'보충 · 쉬운 단계와 심화 양면지', url:PLUS});
+    var same=[]; L.forEach(function(x,k){ if(x.u===s.u) same.push(k); });
+    var at=same.indexOf(i), prev=same[at-1], next=same[at+1];
+    if(prev!=null) m.push({label:'선수 개념 · '+L[prev].t, url:'index.html?bp-slide='+PREFIX+(prev+1)});
+    if(next!=null) m.push({label:'다음 개념 · '+L[next].t, url:'index.html?bp-slide='+PREFIX+(next+1)});
+    s.materials=m;
+  });
+})();
+
+/* 짝 활동 뒤, 단원 형성평가의 첫 문항에서 새 조건을 판단한다. */
+var unitAssessments = {
+  "1. 표면 거칠기": {"q": "생산 설비의 미끄럼면에 Ra 0.4, 외부 덮개에 Ra 3.2가 지시되어 있습니다. 더 작은 거칠기로 마무리할 면은?", "o": ["미끄럼면", "외부 덮개"], "a": 0, "e": "같은 Ra 기준에서 값이 작은 미끄럼면이 더 작은 거칠기를 요구합니다."},
+  "2. 표면의 결 기입": {"q": "가공 전에 주물 표면을 그대로 남겨야 할 면을 표시합니다. 기본 기호에 무엇이 붙은 지시를 읽어야 할까요?", "o": ["가로 막대", "작은 원"], "a": 1, "e": "기본 기호에 붙인 작은 원은 재료 제거 가공을 허용하지 않는 표면입니다."},
+  "3. 치수 공차": {"q": "도면에서 허용 치수가 19.98~20.03 mm입니다. 허용 범위의 폭은?", "o": ["0.05 mm", "0.01 mm"], "a": 0, "e": "최대 허용 치수에서 최소 허용 치수를 빼면 20.03 − 19.98 = 0.05 mm입니다."},
+  "4. 끼워맞춤": {"q": "구멍은 30.02~30.04 mm, 축은 29.98~30.00 mm입니다. 어느 조합에서도 조립 후 틈새가 있나요?", "o": ["없다", "있다"], "a": 1, "e": "가장 작은 구멍 30.02와 가장 큰 축 30.00 사이에도 0.02 mm의 틈새가 있습니다."},
+  "5. 기하 공차": {"q": "지그 받침면 자체가 평면에 얼마나 가깝게 만들어졌는지 관리합니다. 어느 공차가 해당하나요?", "o": ["평면도", "평행도"], "a": 0, "e": "평면도는 한 면의 모양을 관리합니다. 평행도는 다른 기준과의 방향 관계를 관리합니다."}
+};
+Object.keys(unitAssessments).forEach(function (unit) {
+  var firstSlide = L.find(function (slide) { return slide.u === unit; });
+  firstSlide.assessment = unitAssessments[unit];
+});
+
 window.LESSON = L;
 window.LESSFIG = FIG;
 })();
