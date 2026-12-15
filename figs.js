@@ -115,7 +115,7 @@ var FIGS = (function () {
     } },
 
   ra: { cards: ['거칠기를 나타내는 3가지 값 (KS B ISO 4287)'],
-    cap: 'Ra(산술 평균 거칠기) — 평균 선 아래 골을 위로 접어 올려, 중심선 윗부분 넓이(색칠)를 기준 길이로 나눈 값. 도면의 기본값',
+    cap: 'Ra(산술 평균 거칠기) — 평균선 위와 아래에 색칠한 두 넓이의 합을 기준 길이로 나눈 값',
     draw: function () {
       var M = 124, p = roughPts(M), e = extrema(p);
       var pk = e.hi.slice().sort(function (a, b) { return a[1] - b[1]; })[0];
@@ -126,7 +126,7 @@ var FIGS = (function () {
       s += F.poly(fill, { close: 1, fill: C.blueL, c: 'none', w: 0 });
       s += line(RX0 - 6, M, RX1 + 6, M, { c: C.sub, w: 1.4 }) + t(RX1 + 12, M, '평균 선', { size: 14, c: C.sub });
       s += F.poly(p, { w: 2 });
-      s += callout(pk[0], (pk[1] + M) / 2 + 4, pk[0] + 40, 58, '골도 접어 올려 더함', { c: C.blue, size: 14 });
+      s += callout(pk[0], (pk[1] + M) / 2 + 4, pk[0] + 40, 58, '위와 아래를 모두 더함', { c: C.blue, size: 14 });
       s += refLen(196);
       return F.svg(480, 214, s);
     } },
@@ -151,7 +151,7 @@ var FIGS = (function () {
     } },
 
   rz: { cards: ['거칠기를 나타내는 3가지 값 (KS B ISO 4287)'],
-    cap: '10점 평균 거칠기(옛 표기 Rz) — 높은 봉우리 5개의 평균과 깊은 골 5개의 평균의 차. 지금 ISO 에서는 빠짐',
+    cap: '10점 평균 거칠기(옛 표기 Rz) — 높은 봉우리 5개의 평균과 깊은 골 5개의 평균 좌표의 차. 2022 교재의 최대 높이 Rz와 구별',
     draw: function () {
       var M = 128, p = roughPts(M), e = extrema(p);
       var hi = e.hi.slice().sort(function (a, b) { return a[1] - b[1]; }).slice(0, 5),
@@ -213,10 +213,11 @@ var FIGS = (function () {
       /* 기호 — 60° 로 열린 꺾인 선 */
       var sL = 34, lL = 120, c60 = 0.5, s60 = 0.866;
       s += F.poly([[vx - sL * c60, vy - sL * s60], [vx, vy], [vx + lL * c60, vy - lL * s60]], { w: 2.4 });
+      s += line(vx + lL * c60, vy - lL * s60, 232, vy - lL * s60, { w: 2.4 });
       var P = function (x, y, k, c) { return t(x, y, k, { a: 'm', b: 1, size: 19, c: c || C.ink }); };
-      s += P(vx - 4, vy - 58, 'a', C.blue) + P(vx + lL * c60 + 2, vy - lL * s60 - 18, 'b', C.orange) +
+      s += P(vx - 4, vy - 58, 'a', C.blue) + P(vx + lL * c60 + 26, vy - lL * s60 - 9, 'b', C.orange) +
         P(vx + 58, vy - 58, 'c') + P(vx + 24, vy - 14, 'd') + P(vx - 36, vy - 14, 'e') +
-        P(vx + lL * c60 + 2, vy - lL * s60 + 6, 'f') + P(vx + 54, vy - 14, 'g');
+        P(vx + lL * c60 + 26, vy - lL * s60 + 22, 'f') + P(vx + 54, vy - 14, 'g');
       /* 뜻 */
       var key = [['a', '산술 평균 거칠기(Ra) 값', C.blue], ['b', '가공 방법', C.orange], ['c', '컷오프 값 · 평가 길이'],
         ['d', '줄무늬 방향의 기호'], ['e', '다듬질 여유'], ['f', 'Ra 이외의 거칠기 값'], ['g', '표면 파상도']];
@@ -246,14 +247,14 @@ var FIGS = (function () {
     } },
 
   'it-grow': { cards: ['IT 기본 공차 (KS B 0401)'],
-    cap: 'IT 기본 공차표를 막대로 — 등급이 높을수록, 기준 치수가 클수록 공차(허용 오차의 폭)가 커진다',
+    cap: 'IT 기본 공차표를 막대로 — 같은 치수 구간에서는 IT 등급 번호가 클수록 공차 폭이 커진다',
     draw: function () {
       var T = (typeof IT_TABLE !== 'undefined') ? IT_TABLE : null;
       if (!T) return F.svg(480, 80, t(240, 40, 'IT_TABLE 없음', { a: 'm' }));
       var B = 236, H = 150, s = '';
       /* 왼쪽 — 30~50 구간, 등급별 */
       var g = [5, 6, 7, 8, 9, 10, 11], row = T['30~50'], mxL = row[11];
-      s += t(118, 24, '등급이 높을수록', { a: 'm', b: 1, c: C.blue }) + t(118, 46, '기준 치수 30~50mm', { a: 'm', size: 13, c: C.sub });
+      s += t(118, 24, 'IT 번호가 클수록', { a: 'm', b: 1, c: C.blue }) + t(118, 46, '기준 치수 30~50mm', { a: 'm', size: 13, c: C.sub });
       g.forEach(function (k, i) {
         var x = 18 + i * 30, h = row[k] / mxL * H;
         s += box(x, B - h, 22, h, { fill: k === 7 ? C.blue : C.blueL, c: C.blue, r: 2, w: 1.2 });

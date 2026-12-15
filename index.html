@@ -268,20 +268,19 @@ function gsvg(id, size){
     <g fill="none" stroke="#1c2430" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
   switch(id){
     case 'straight':  return S(`<line x1="7" y1="23" x2="39" y2="23"/>`);
-    case 'flat':      return S(`<path d="M14 32 L36 32 L32 14 L10 14 Z"/>`);
+    case 'flat':      return S(`<path d="M7 32 H31 L39 14 H15 Z"/>`);
     case 'round':     return S(`<circle cx="23" cy="23" r="13"/>`);
-    case 'cylinder':  return S(`<circle cx="23" cy="23" r="10"/><line x1="9" y1="36" x2="16" y2="10"/><line x1="30" y1="36" x2="37" y2="10"/>`);
-    case 'lineprof':  return S(`<path d="M8 29 Q23 8 38 29"/>`);
-    case 'surfprof':  return S(`<path d="M8 30 Q23 9 38 30"/><line x1="6" y1="36" x2="40" y2="36"/>`);
+    case 'cylinder':  return S(`<circle cx="23" cy="23" r="10"/><path d="M7.7 36 L16.37 10 M29.63 36 L38.3 10"/>`);
+    case 'lineprof':  return S(`<path d="M8 30 A15 15 0 0 1 38 30"/>`);
+    case 'surfprof':  return S(`<path d="M8 30 A15 15 0 0 1 38 30 Z"/>`);
     case 'parallel':  return S(`<line x1="15" y1="34" x2="23" y2="12"/><line x1="26" y1="34" x2="34" y2="12"/>`);
     case 'perp':      return S(`<line x1="23" y1="10" x2="23" y2="34"/><line x1="10" y1="34" x2="36" y2="34"/>`);
     case 'angle':     return S(`<line x1="9" y1="34" x2="37" y2="34"/><line x1="9" y1="34" x2="33" y2="13"/>`);
     case 'position':  return S(`<circle cx="23" cy="23" r="11"/><line x1="23" y1="6" x2="23" y2="40"/><line x1="6" y1="23" x2="40" y2="23"/>`);
     case 'concentric':return S(`<circle cx="23" cy="23" r="13"/><circle cx="23" cy="23" r="6"/>`);
-    case 'symmetry':  return S(`<line x1="10" y1="15" x2="36" y2="15"/><line x1="10" y1="23" x2="36" y2="23"/><line x1="10" y1="31" x2="36" y2="31"/>`);
-    case 'runout':    return S(`<line x1="10" y1="34" x2="34" y2="12"/><path d="M25 12 L34 12 L34 21"/>`);
-    case 'totalrun':  return S(`<line x1="6" y1="34" x2="30" y2="12"/><path d="M21 12 L30 12 L30 21"/>
-                                <line x1="16" y1="34" x2="40" y2="12"/><path d="M31 12 L40 12 L40 21"/>`);
+    case 'symmetry':  return S(`<line x1="10" y1="15" x2="36" y2="15"/><line x1="5" y1="23" x2="41" y2="23"/><line x1="10" y1="31" x2="36" y2="31"/>`);
+    case 'runout':    return S(`<path d="M10 36 L32 14"/><path d="M36 10 L30 22 L24 16 Z" fill="currentColor" stroke="none"/>`);
+    case 'totalrun':  return S(`<path d="M4 36 H17 L39 14 M4 36 L26 14"/><path d="M30 10 L24 22 L18 16 Z M43 10 L37 22 L31 16 Z" fill="currentColor" stroke="none"/>`);
     case 'datum':     return S(`<line x1="23" y1="8" x2="23" y2="26"/><path d="M23 26 L16 38 L30 38 Z" fill="#1c2430"/><line x1="12" y1="38" x2="34" y2="38"/>`);
   }
   return '';
@@ -289,11 +288,11 @@ function gsvg(id, size){
 
 /* 표면의 결 지시 기호 — 기본 √ 에 표시를 더해 제거 가공 여부를 나타냄 */
 function surfSym(kind){
-  // 짧은 다리(8,28)→(18,42), 긴 다리(18,42)→(36,8), 그 끝에서 수평 팔
-  const legs = `<path d="M8 28 L18 42 L36 8 L66 8"/>`;
+  // 교재 기본형. 두 다리가 이루는 각 60°. 꼭대기의 가공 방법 기입용 선과 구분한다.
+  const legs = `<path d="M21 24 L31 41.32 L51 6.68"/>`;
   let extra = '';
-  if(kind==='must') extra = `<line x1="8" y1="28" x2="25.4" y2="28"/>`;   // 두 다리를 이어 삼각형을 닫음
-  if(kind==='no')   extra = `<circle cx="21" cy="22" r="6.5"/>`;           // V 안에 원
+  if(kind==='must') extra = `<path d="M21 24 H41"/>`;
+  if(kind==='no')   extra = `<circle cx="31" cy="29.77" r="5.77"/>`;
   return `<svg width="72" height="50" viewBox="0 0 72 50">
     <g fill="none" stroke="#1c2430" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       ${legs}${extra}
@@ -305,13 +304,18 @@ function triSym(n){
   let out='';
   for(let i=0;i<n;i++){
     const x=8+i*15;
-    out+=`<path d="M${x} 32 L${x+11} 32 L${x+5.5} 16 Z" fill="none" stroke="#1c2430" stroke-width="2"/>`;
+    out+=`<path d="M${x} 17 L${x+13} 17 L${x+6.5} 28.26 Z" fill="none" stroke="#1c2430" stroke-width="2"/>`;
   }
   if(n===0) out=`<path d="M8 26 q6 -8 12 0 q6 8 12 0" fill="none" stroke="#1c2430" stroke-width="2"/>`;
   return `<svg width="${Math.max(70,n*15+20)}" height="42" viewBox="0 0 ${Math.max(70,n*15+20)} 42">${out}</svg>`;
 }
 
 /* ---------- 데이터: 기하 공차 14종 ---------- */
+function datumLabel(g){
+  if(g.id==='lineprof'||g.id==='surfprof') return '지시 조건에 따름';
+  if(g.id==='position') return '교재 예에서 필요';
+  return g.datum?'필요':'불필요';
+}
 const GEO = [
   {id:'straight',  nm:'진직도',      cat:'모양', datum:false, desc:'직선이 얼마나 곧은지'},
   {id:'flat',      nm:'평면도',      cat:'모양', datum:false, desc:'평면이 얼마나 평평한지'},
@@ -367,11 +371,11 @@ const LEARN = {
         </div>`},
       {h:'거칠기를 나타내는 3가지 값 (KS B ISO 4287)', html:`
         <div class="kv">
-          <b>Ra (산술평균거칠기)</b><span>기준 길이에서 중심선 윗부분 면적을 길이로 나눈 값. <b>도면에 별도 지정이 없으면 Ra</b></span>
+          <b>Ra (산술평균거칠기)</b><span>기준 길이에서 평균선 위와 아래 넓이의 합을 기준 길이로 나눈 값. <b>교재의 숫자만 쓴 예는 Ra</b></span>
           <b>Rz (최대높이거칠기)</b><span>가장 높은 산과 가장 깊은 골의 <b>높이 차</b> (Rz = Rp + Rv) — 옛 표기는 <b>Ry</b></span>
-          <b>10점평균거칠기</b><span>높은 봉우리 5개와 깊은 골 5개의 평균값 차 — 옛 표기는 <b>Rz</b>. 지금 ISO 에서는 빠졌다(2022 교과서 참고)</span>
+          <b>10점평균거칠기</b><span>높은 봉우리 5개와 깊은 골 5개의 평균값 차 — 2015 교재는 <b>Rz</b>로 표기</span>
         </div>
-        <div class="note">2022 교과서와 지금 KS B ISO 4287 은 <b>최대 높이를 Rz</b> 로 씁니다. 옛 교과서·옛 도면의 Ry 가 이것이고, 옛 Rz(10점 평균)와 헷갈리지 마세요.</div>
+        <div class="note">2015 교재는 최대 높이 Ry, 10점 평균 Rz로 씁니다. 2022 교재는 <b>최대 높이를 Rz</b>로 씁니다. 현행 국제표준은 도면 표시 ISO 21920-1, 용어·매개변수 ISO 21920-2를 참고하세요. 판본과 평가 조건을 확인한 뒤 값을 비교합니다.</div>
         <div class="note">단위는 모두 <b>마이크로미터(µm)</b>. 값이 <b>작을수록 매끄러운</b> 면입니다.</div>`},
       {h:'컷오프와 기준 길이', html:`
         <p><b>컷오프 값</b>은 파상도와 거칠기를 분리하는 필터 값으로, 실제 측정에서는 컷오프 값으로 <b>기준 길이</b>를 잡습니다.</p>
@@ -417,7 +421,7 @@ const LEARN = {
       {h:'IT 기본 공차 (KS B 0401)', html:`
         <p><b>IT</b>(International Tolerance) 기본 공차는 ISO 방식에 따라
         <b>IT01, IT0, IT1 … IT18까지 20등급</b>으로 나눕니다.</p>
-        <div class="note">기준 치수가 <b>크고</b> IT 등급이 <b>높을수록</b> 공차가 <b>커집니다</b>.</div>
+        <div class="note">표의 같은 기준 치수 구간에서는 <b>IT 등급 번호가 클수록</b> 공차 폭이 커집니다. 같은 등급에서는 더 큰 치수 구간으로 갈수록 공차 폭이 대체로 커집니다.</div>
         <div class="kv">
           <b>IT01~IT4</b><span>게이지 제작 공차 (구멍은 IT5 까지)</span>
           <b>IT5~IT10</b><span>끼워맞춤 공차 (구멍 IT6~IT10 · 축 IT5~IT9)</span>
@@ -428,7 +432,7 @@ const LEARN = {
           <tr><th>기준 치수(mm)</th><th>IT5</th><th>IT6</th><th>IT7</th><th>IT8</th><th>IT9</th><th>IT10</th><th>IT11</th></tr>
           ${Object.entries(IT_TABLE).map(([k,v])=>`<tr><td>${k}</td>${[5,6,7,8,9,10,11].map(g=>`<td>${v[g]}</td>`).join('')}</tr>`).join('')}
         </table></div>
-        <div class="note">표의 수치 단위는 <b>µm</b> (0.001mm)</div>`},
+        <div class="note">구간은 앞 수 초과, 뒤 수 이하입니다. 표의 수치 단위는 <b>µm</b> (0.001mm)</div>`},
       {h:'구멍 기준 / 축 기준 끼워맞춤', html:`
         <div class="kv">
           <b>구멍 기준식</b><span>구멍(<b>H</b>)을 기준으로 고정하고, 축의 기호를 바꿔 틈새·죔새를 얻음 <span style="color:var(--accent)">(주로 사용)</span></span>
@@ -474,23 +478,24 @@ const LEARN = {
         <div class="symgrid">
         ${GEO.map(g=>`<div class="sym">${gsvg(g.id)}
           <div class="nm">${g.nm}</div>
-          <div class="dt">${g.cat} · 데이텀 ${g.datum?'필요':'불필요'}</div></div>`).join('')}
+          <div class="dt">${g.cat} · 데이텀 ${datumLabel(g)}</div></div>`).join('')}
         </div>`},
       {h:'분류별 정리', html:`
         <div class="tscroll"><table>
           <tr><th>분류</th><th>형체</th><th>데이텀</th><th>공차 종류</th></tr>
           <tr><td>모양 공차</td><td>단독 형체</td><td>불필요</td>
-              <td style="text-align:left">진직도 · 평면도 · 진원도 · 원통도 · 선의 윤곽도 · 면의 윤곽도</td></tr>
+              <td style="text-align:left">진직도 · 평면도 · 진원도 · 원통도</td></tr>
+          <tr><td>윤곽도</td><td>단독 또는 관련 형체</td><td>지시 조건에 따름</td><td>선의 윤곽도 · 면의 윤곽도</td></tr>
           <tr><td>자세 공차</td><td>관련 형체</td><td>필요</td>
               <td style="text-align:left">평행도 · 직각도 · 경사도</td></tr>
           <tr><td>위치 공차</td><td>관련 형체</td><td>필요</td>
-              <td style="text-align:left">위치도 · 동축도(동심도) · 대칭도</td></tr>
+              <td style="text-align:left">위치도(교재 예) · 동축도(동심도) · 대칭도</td></tr>
           <tr><td>흔들림 공차</td><td>관련 형체</td><td>필요</td>
               <td style="text-align:left">원주 흔들림 · 온 흔들림</td></tr>
         </table></div>
         <div class="note">윤곽도는 데이텀 없이도, 데이텀과 함께도 쓸 수 있습니다 — 2022 교과서 표 Ⅰ-11 은 「단독 형체 또는 데이텀을 기준으로 사용되는 관련 형체」로 적습니다.</div>`},
       {h:'공차 기입 틀 읽는 법', html:`
-        <p>직사각형 틀을 나누어 <b>기호 → 공차값 → 데이텀</b> 순으로 기입합니다.</p>
+        <p>직사각형 틀을 나누어 <b>기호 → 공차값 → 데이텀(지시할 때)</b> 순으로 기입합니다.</p>
         <div class="kv">
           <b>φ가 붙으면</b><span>공차 영역이 <b>원통(원)</b> 모양임을 뜻함 (예: φ0.02)</span>
           <b>여러 공차</b><span>한 형체에 두 종류 이상이면 틀을 <b>상하로 겹쳐</b> 기입</span>
@@ -507,32 +512,32 @@ function pickWrong(pool, right, n){ return shuffle(pool.filter(x=>x!==right)).sl
 
 function bankSurf(){
   const Q=[];
-  Q.push({q:'도면에 표면 거칠기 값이 <b>별도 지정 없이</b> 표시되어 있을 때, 기본이 되는 값은?',
+  Q.push({q:'교재의 표면 거칠기 지시 예에서 <b>종류 기호 없이 숫자만</b> 적었다면 무엇으로 읽는가?',
     opts:['Ra (산술평균거칠기)','Rz (최대높이거칠기)','10점평균거칠기','Rq (제곱평균거칠기)'],a:0,
-    ex:'기계 도면에서 별도로 지정하지 않는 한 표면 거칠기 값은 <b>산술 평균 거칠기 Ra</b>입니다.'});
+    ex:'이 교재에서 별도 종류 기호 없이 쓴 값은 <b>산술 평균 거칠기 Ra</b>입니다.'});
   Q.push({q:'<b>Rz(최대높이거칠기, 옛 표기 Ry)</b>를 바르게 설명한 것은?',
     opts:['가장 높은 산과 가장 깊은 골의 높이 차','중심선 윗부분 면적을 기준 길이로 나눈 값',
           '봉우리 5개와 골 5개의 평균값 차','거칠기 곡선의 표준편차'],a:0,
-    ex:'Rz = Rp(가장 높은 산) + Rv(가장 깊은 골) 로, <b>최대 높이의 차</b>를 뜻합니다. 옛 교과서는 같은 것을 Ry 로 적었습니다.'});
+    ex:'교재의 한 기준 길이에서 가장 높은 산의 높이와 가장 깊은 골의 깊이를 더합니다. <b>Rz = Rp + Rv</b>이며, 2015 교재의 최대 높이 기호는 Ry입니다.'});
   Q.push({q:'<b>10점평균거칠기</b>(옛 표기 Rz)의 계산 방법은?',
     opts:['가장 높은 봉우리 5개와 가장 깊은 골 5개의 평균값 차','가장 높은 산과 골의 차',
           '중심선 위 면적 ÷ 기준 길이','컷오프 값 × 기준 길이'],a:0,
-    ex:'봉우리 5개·골 5개, 합쳐서 <b>10점</b>의 평균으로 구하므로 10점 평균 거칠기입니다.'});
-  Q.push({q:'표면 거칠기의 단위로 옳은 것은?',
+    ex:'높은 순서로 산 5개의 평균 높이를 구하고, 거기서 가장 깊은 골 5개의 평균 좌표(음수)를 뺍니다. 즉 <b>평균 높이 + 평균 깊이</b>입니다.'});
+  Q.push({q:'교재 도면의 Ra 수치에서 생략하는 길이 단위는?',
     opts:['µm (마이크로미터)','mm (밀리미터)','nm (나노미터)','cm (센티미터)'],a:0,
-    ex:'표면 거칠기 값은 <b>마이크로미터(µm)</b>로 나타냅니다.'});
-  Q.push({q:'기계의 <b>진동이나 떨림</b> 때문에 생기는 표면의 기복을 무엇이라 하는가?',
+    ex:'교재에서 Ra 3.2는 3.2 <b>마이크로미터(µm)</b>이며 0.0032 mm와 같습니다.'});
+  Q.push({q:'기계의 <b>진동이나 떨림</b> 때문에 생기는 비교적 긴 주기의 표면 기복을 무엇이라 하는가?',
     opts:['파상도','표면 형상','표면 거칠기','컷오프'],a:0,
     ex:'<b>파상도(waviness)</b>는 진동·떨림으로 생기는 기복이고, 표면 형상은 휨·변형, 거칠기는 미세 요철입니다.'});
-  Q.push({q:'컷오프 값의 종류로 <b>옳지 않은</b> 것은?',
+  Q.push({q:'교재에 제시된 컷오프 값의 종류로 <b>옳지 않은</b> 것은?',
     opts:['1.0 mm','0.08 mm','0.8 mm','2.5 mm'],a:0,
-    ex:'컷오프 종류는 0.08 · 0.25 · 0.8 · 2.5 · 8 · 25 mm 입니다. 1.0mm는 없습니다.'});
-  Q.push({q:'표면의 결 지시 기호에서 V자에 <b>원(○)</b>이 붙으면 무슨 뜻인가?',
+    ex:'컷오프 종류는 0.08 · 0.25 · 0.8 · 2.5 · 8 · 25 mm 입니다. 이 목록에는 1.0 mm가 없습니다.'});
+  Q.push({q:'표면의 결 지시 기호에서 V자에 <b>원(○)</b>이 붙으면 무슨 뜻인가?', fig:surfSym('no'),
     opts:['제거 가공을 해서는 안 됨','제거 가공이 필요함','정밀 다듬질을 하라','거칠기 값을 지정하지 않음'],a:0,
-    ex:'원이 붙으면 <b>제거 가공 금지</b>(주조면 등을 그대로 유지). 가로선이 붙으면 <b>제거 가공 필요</b>입니다.'});
-  Q.push({q:'표면의 결 지시 기호에서 V자에 <b>가로선</b>이 붙으면?',
+    ex:'원이 붙으면 <b>제거 가공 금지</b>(주조면 등을 그대로 유지). 두 다리를 가로선으로 닫으면 <b>제거 가공 필요</b>입니다.'});
+  Q.push({q:'표면의 결 지시 기호에서 <b>두 다리를 잇는 가로선</b>으로 삼각형을 닫으면?', fig:surfSym('must'),
     opts:['제거 가공이 필요함','제거 가공 금지','표면을 도장하라','열처리를 하라'],a:0,
-    ex:'가로선은 절삭 등 <b>제거 가공이 필요</b>함을 뜻합니다.'});
+    ex:'두 다리를 잇는 선은 절삭 등 <b>제거 가공이 필요</b>함을 뜻합니다.'});
   // 다듬질 기호 대응
   FINISH.filter(f=>f.tri>0).forEach(f=>{
     Q.push({q:`다듬질 기호 <b>${'▽'.repeat(f.tri)}</b> (${f.tri}개)에 해당하는 다듬질 구분은?`,
@@ -542,7 +547,7 @@ function bankSurf(){
   Q.push({q:'삼각 기호(▽)의 <b>개수가 많아지면</b> 표면은 어떻게 되는가?',
     opts:['더 정밀(매끄러움)해진다','더 거칠어진다','변화 없다','가공비가 줄어든다'],a:0,
     ex:'▽ 개수가 많을수록 <b>정밀한 다듬질</b>이며, 그만큼 가공비는 올라갑니다.'});
-  Q.push({q:'필요 이상으로 표면을 매끄럽게 다듬는 것이 바람직하지 않은 이유는?',
+  Q.push({q:'가공 시간과 비용을 고려할 때 필요 이상의 다듬질을 피하는 이유는?',
     opts:['비경제적이기 때문','강도가 떨어지기 때문','치수가 변하기 때문','녹이 슬기 때문'],a:0,
     ex:'요철 없는 이상적 표면은 생산 공학적으로 불가능하고, 과도한 다듬질은 <b>비경제적</b>입니다.'});
   return Q;
@@ -562,24 +567,24 @@ function bankTol(){
     opts:['20등급 (IT01, IT0, IT1 ~ IT18)','18등급 (IT1 ~ IT18)','16등급','24등급'],a:0,
     ex:'IT01, IT0, IT1 … IT18 까지 <b>20등급</b>입니다. (KS B 0401)'});
   Q.push({q:'IT 기본 공차에 대한 설명으로 옳은 것은?',
-    opts:['기준 치수가 크고 등급이 높을수록 공차가 커진다','기준 치수와 관계없이 등급만으로 정해진다',
-          '등급이 높을수록 공차가 작아진다','기준 치수가 클수록 공차가 작아진다'],a:0,
-    ex:'기준 치수가 <b>크고</b> IT 등급이 <b>높을수록</b> 공차가 <b>커집니다</b>.'});
+    opts:['같은 기준 치수 구간에서 IT5보다 IT7의 공차가 크다','기준 치수와 관계없이 등급만으로 정해진다',
+          '같은 기준 치수 구간에서 IT7보다 IT5의 공차가 크다','기준 치수가 클수록 공차가 작아진다'],a:0,
+    ex:'표의 같은 기준 치수 구간에서는 <b>IT 등급 번호가 클수록</b> 공차 폭이 커집니다. 같은 등급에서는 더 큰 치수 구간으로 갈수록 공차 폭이 대체로 커집니다.'});
   Q.push({q:'<b>끼워맞춤 공차</b>에 주로 사용하는 IT 등급 범위는?',
     opts:['IT5 ~ IT10','IT01 ~ IT4','IT11 ~ IT18','IT15 ~ IT18'],a:0,
-    ex:'IT01~IT4는 게이지 제작, <b>IT5~IT10은 끼워맞춤</b>, IT11~IT18은 끼워맞춤 이외의 공차에 씁니다. (2022 교과서 표 Ⅰ-7: 끼워맞춤은 구멍 IT6~IT10 · 축 IT5~IT9)'});
+    ex:'교재의 끼워맞춤 적용 예는 구멍 IT6~IT10, 축 IT5~IT9입니다. 두 범위를 합치면 <b>IT5~IT10</b>입니다.'});
   Q.push({q:'구멍의 지름이 축의 지름보다 커서 <b>항상 틈새</b>가 있는 끼워맞춤은?',
     opts:['헐거운 끼워맞춤','억지 끼워맞춤','중간 끼워맞춤','고정 끼워맞춤'],a:0,
     ex:'항상 틈새 → <b>헐거운 끼워맞춤</b>. 미끄럼·회전 운동이 필요한 부품에 적용합니다.'});
   Q.push({q:'구멍의 지름이 축보다 작아 <b>항상 죔새</b>가 생기는 끼워맞춤은?',
     opts:['억지 끼워맞춤','헐거운 끼워맞춤','중간 끼워맞춤','미끄럼 끼워맞춤'],a:0,
     ex:'항상 죔새 → <b>억지 끼워맞춤</b>. 분해·조립을 하지 않는 부품에 적용합니다.'});
-  Q.push({q:'<b>회전 운동</b>이 필요한 부품에 적용해야 할 끼워맞춤은?',
+  Q.push({q:'축이 부시 안에서 <b>자유롭게 회전</b>하도록 항상 틈새를 두는 끼워맞춤은?',
     opts:['헐거운 끼워맞춤','억지 끼워맞춤','중간 끼워맞춤','압입 끼워맞춤'],a:0,
     ex:'미끄럼·회전 운동에는 틈새가 필요하므로 <b>헐거운 끼워맞춤</b>입니다.'});
   Q.push({q:'φ45 <b>H7/g6</b> 에서 대문자 H가 뜻하는 것은?',
-    opts:['구멍의 치수 허용차','축의 치수 허용차','기준 치수','IT 등급'],a:0,
-    ex:'<b>대문자 = 구멍</b>, 소문자 = 축. H7은 구멍, g6은 축을 뜻합니다.'});
+    opts:['아래 치수 허용차가 0인 구멍','위 치수 허용차가 0인 축','기준 치수','IT 등급'],a:0,
+    ex:'<b>대문자 = 구멍</b>, 소문자 = 축. H는 아래 치수 허용차가 0인 구멍, h는 위 치수 허용차가 0인 축입니다. 뒤의 숫자가 IT 등급입니다.'});
   Q.push({q:'φ45H7/g6 처럼 구멍을 H로 고정하고 축을 바꾸는 방식은?',
     opts:['구멍 기준 끼워맞춤','축 기준 끼워맞춤','혼합 기준 끼워맞춤','자유 끼워맞춤'],a:0,
     ex:'구멍(H)을 기준으로 고정 → <b>구멍 기준 끼워맞춤</b>. 실무에서 주로 사용합니다.'});
@@ -604,7 +609,7 @@ function bankTol(){
   // IT 표 조회형
   const rows=[['30~50',7,25],['18~30',6,13],['50~80',7,30],['10~18',7,18],['80~120',6,22]];
   rows.forEach(([rg,g,val])=>{
-    Q.push({q:`IT 기본 공차표에서 기준 치수 <b>${rg} mm</b> 구간의 <b>IT${g}</b> 공차값은? (단위 µm)`,
+    Q.push({q:`IT 기본 공차표에서 기준 치수 <b>${rg.replace("~"," mm 초과 ")} mm 이하</b> 구간의 <b>IT${g}</b> 공차값은? (단위 µm)`,
       opts:shuffleKeep([String(val),String(val+6),String(val-4),String(val+13)],String(val)),a:-1,ansText:String(val),
       ex:`KS B 0401 표에서 ${rg}mm 구간의 IT${g} = <b>${val}µm</b> (= ${(val/1000).toFixed(3)}mm)`});
   });
@@ -617,7 +622,7 @@ function bankGeo(){
   GEO.forEach(g=>{
     Q.push({q:'다음 기하 공차 기호의 <b>이름</b>은?', fig:gsvg(g.id,60),
       opts:shuffleKeep([g.nm, ...pickWrong(GEO.map(x=>x.nm), g.nm, 3)], g.nm),a:-1,ansText:g.nm,
-      ex:`<b>${g.nm}</b> — ${g.desc} (${g.cat} 공차 · 데이텀 ${g.datum?'필요':'불필요'})`});
+      ex:`<b>${g.nm}</b> — ${g.desc} (${g.cat} 공차 · 데이텀 ${datumLabel(g)})`});
   });
   // 분류
   ['진직도','평면도','진원도','원통도','평행도','직각도','경사도','위치도','대칭도','원주 흔들림','온 흔들림'].forEach(nm=>{
@@ -625,16 +630,16 @@ function bankGeo(){
     if(!g) return;
     Q.push({q:`<b>${g.nm}</b>는 어느 분류에 속하는가?`,
       opts:shuffleKeep(['모양 공차','자세 공차','위치 공차','흔들림 공차'], g.cat+' 공차'),a:-1,ansText:g.cat+' 공차',
-      ex:`${g.nm}는 <b>${g.cat} 공차</b>입니다. (데이텀 ${g.datum?'필요 — 관련 형체':'불필요 — 단독 형체'})`});
+      ex:`${g.nm}는 <b>${g.cat} 공차</b>입니다. (데이텀 ${datumLabel(g)})`});
   });
   // 데이텀 필요 여부
   ['평면도','진원도','평행도','직각도','위치도','원주 흔들림'].forEach(nm=>{
     const g=GEO.find(x=>x.nm===nm);
     if(!g) return;
-    Q.push({q:`<b>${g.nm}</b> 공차를 지시할 때 <b>데이텀</b>이 필요한가?`,
+    Q.push({q:`${g.id==="position"?"기준면 A에서 정한 구멍의 위치를 관리하려고 ":""}<b>${g.nm}</b> 공차를 지시할 때 <b>데이텀</b>이 필요한가?`,
       opts:shuffleKeep(['필요하다','필요하지 않다'], g.datum?'필요하다':'필요하지 않다'),a:-1,
       ansText:g.datum?'필요하다':'필요하지 않다',
-      ex:`${g.nm}는 ${g.cat} 공차로 <b>${g.datum?'관련 형체 — 데이텀 필요':'단독 형체 — 데이텀 불필요'}</b>합니다.`});
+      ex:`${g.desc}를 살핍니다. ${g.datum?'기준과의 관계를 정하므로 데이텀이 필요합니다.':'한 형체 자체를 보므로 데이텀이 필요하지 않습니다.'}`});
   });
   Q.push({q:'데이텀이 <b>필요 없는</b> 형체를 무엇이라 하는가?',
     opts:['단독 형체','관련 형체','기준 형체','복합 형체'],a:0,
@@ -644,9 +649,9 @@ function bankGeo(){
           '숫자를 삼각형으로 둘러쌈','한글 자음으로 표시'],a:0,
     ex:'데이텀은 <b>영어 대문자</b>를 정사각형으로 둘러싸고, 데이텀 삼각 기호에 지시선을 연결해 나타냅니다.'});
   Q.push({q:'공차 기입 틀에서 공차값 앞에 <b>φ</b>가 붙으면?',
-    opts:['공차 영역이 원(원통) 모양이다','공차값이 지름 치수이다',
+    opts:['공차 영역이 원(원통) 모양이다','실제 부품의 지름을 그대로 적었다',
           '데이텀이 원형이다','공차가 2배가 된다'],a:0,
-    ex:'φ가 붙으면 공차 영역이 <b>원통(원)</b> 모양임을 뜻합니다.'});
+    ex:'공차값 φ0.02는 공차 영역이 지름 0.02 mm인 원 또는 원통이라는 뜻입니다. 부품 자체의 지름과 구별합니다.'});
   Q.push({q:'한 개의 형체에 <b>두 종류 이상</b>의 기하 공차를 지시할 때의 방법은?',
     opts:['공차 기입 틀을 상하로 겹쳐서 기입','서로 다른 색으로 기입',
           '별도의 표에 기입','가장 중요한 것 하나만 기입'],a:0,
@@ -655,10 +660,10 @@ function bankGeo(){
     opts:['임의의 50mm 길이에 대해 0.008의 공차','전체 길이 50mm에 0.008의 공차',
           '0.008mm를 50번 측정하라','공차가 0.008 ÷ 50 이다'],a:0,
     ex:'‘공차값/특정 길이’ 형식으로, <b>임의의 위치에서 50mm 길이</b>에 대한 공차를 뜻합니다.'});
-  Q.push({q:'기하 공차 기입 틀의 <b>기입 순서</b>로 옳은 것은?',
+  Q.push({q:'데이텀을 하나 지시하는 기하 공차 기입 틀의 <b>기입 순서</b>로 옳은 것은?',
     opts:['기호 → 공차값 → 데이텀','공차값 → 기호 → 데이텀',
           '데이텀 → 기호 → 공차값','기호 → 데이텀 → 공차값'],a:0,
-    ex:'직사각형 틀을 나누어 <b>기하 공차 기호 → 공차값 → 데이텀</b> 순으로 기입합니다.'});
+    ex:'직사각형 틀을 나누어 <b>기하 공차 기호 → 공차값 → 데이텀(지시할 때)</b> 순으로 기입합니다.'});
   return Q;
 }
 
@@ -669,7 +674,8 @@ function bankGeo(){
 function normalizeQs(list){
   return list.map(q=>{
     const ansText = q.ansText!=null ? q.ansText : q.opts[q.a];
-    return Object.assign({}, q, {ansText:ansText, opts:shuffle(q.opts)});
+    const opts = shuffle(q.opts);
+    return Object.assign({}, q, {ansText, opts, a:opts.indexOf(ansText)});
   });
 }
 function shuffleKeep(arr, ans){
